@@ -1,7 +1,11 @@
-12. Monitoring and Troubleshooting – Azure DevOps Interview Notes
-This is an important topic for an Azure DevOps Engineer / AWS DevOps Engineer / Cloud DevOps Engineer interview.
+Monitoring and Troubleshooting – Azure DevOps Interview Notes
 
-Monitoring and troubleshooting are essential responsibilities of a DevOps engineer. We need to monitor CI/CD pipelines, identify build and deployment failures, analyze application logs, monitor infrastructure health, configure alerts, and resolve production issues.
+Important Interview Topic
+ Azure DevOps / AWS DevOps / Cloud DevOps
+
+Monitoring and troubleshooting are essential responsibilities of a DevOps Engineer.
+
+We need to monitor CI/CD pipelines, identify build and deployment failures, analyze application logs, monitor infrastructure health, configure alerts, and resolve production issues.
 
 The following notes cover all the topics in detail, including practical examples, YAML configurations, troubleshooting commands, real-world scenarios, and interview questions.
 
@@ -21,28 +25,28 @@ These logs help DevOps engineers understand:
 Example:
 
 Consider a CI/CD pipeline:
-Developer pushes code to Azure Repos
-                |
-                v
-         Azure Pipeline
-                |
-                v
-          Source Checkout
-                |
-                v
-          Maven Build
-                |
-                v
-         SonarQube Scan
-                |
-                v
-          Docker Build
-                |
-                v
-          Push Image to ACR
-                |
-                v
-          Deploy to AKS
+Developer Pushes Code
+        |
+        v
+   Azure Pipeline
+        |
+        v
+  Source Checkout
+        |
+        v
+   Maven Build
+        |
+        v
+  SonarQube Scan
+        |
+        v
+   Docker Build
+        |
+        v
+ Push Image to ACR
+        |
+        v
+   Deploy to AKS
 
 
 Azure DevOps generates logs for every task.
@@ -50,7 +54,7 @@ Azure DevOps generates logs for every task.
 If Maven build fails, we can open the Maven task logs and identify the exact error.
 1.2 Types of Pipeline Logs
 Azure DevOps provides different levels of execution information.
-Log type	Description
+Log Type	Description
 Pipeline logs	Overall pipeline execution information
 Stage logs	Information about individual stages
 Job logs	Information about jobs executed by agents
@@ -64,18 +68,18 @@ These provide an overall view of pipeline execution.
 Example:
 Pipeline: Java-CI-CD
 
-Stage 1: Build       - Succeeded
-Stage 2: Test        - Succeeded
-Stage 3: Docker      - Failed
-Stage 4: Deploy      - Skipped
+Stage 1: Build     - Succeeded
+Stage 2: Test      - Succeeded
+Stage 3: Docker    - Failed
+Stage 4: Deploy    - Skipped
 
 
 B. Task Logs
 Task logs provide detailed output for individual tasks.
 
 Example:
-Task: Maven Build
 
+Task: Maven Build
 [INFO] Scanning for projects...
 [INFO] Building Spring Boot Application
 [INFO] Compiling source code
@@ -92,12 +96,12 @@ Diagnostic logs provide additional information about pipeline execution.
 
 They are useful when normal pipeline logs do not provide enough information.
 
-To enable diagnostic logging:
+How to enable diagnostic logging:
 1. Open the Azure DevOps pipeline.
 2. Select Edit.
 3. Select Variables.
-4. Add a variable:
-system.debug = true
+4. Add the following variable:
+system.debug: true
 
 
 5. Run the pipeline again.
@@ -117,17 +121,6 @@ Steps:
 8. Select the failed stage or job.
 9. Open the failed task.
 10. Review the logs.
-
-
-
-
-
-
-
-
-stackoverflow.com
-
-
 1.4 Useful Azure DevOps Logging Commands
 Azure Pipelines supports special logging commands that allow scripts to communicate with the pipeline agent.
 
@@ -147,7 +140,7 @@ task.setvariable	Set pipeline variable
 task.complete	Complete a task
 build.updatebuildnumber	Update build number
 task.uploadfile	Upload a file as a log artifact
-artifact.upload	Upload a build artifact
+artifact.upload	Upload an artifact
 
 Example of setting a variable:
 steps:
@@ -156,6 +149,7 @@ steps:
 
 
 The variable can be accessed in subsequent steps:
+steps:
 - script: |
     echo "Environment: $(environment)"
 
@@ -202,7 +196,7 @@ A pipeline can fail due to:
 - Docker build errors.
 - Deployment configuration issues.
 2.2 Common Pipeline Failures
-Failure	Possible reason	Solution
+Failure	Possible Reason	Solution
 Pipeline not triggered	Incorrect trigger configuration	Check YAML triggers
 Checkout failure	Repository permissions	Verify repository access
 Agent unavailable	No available agent	Check agent pool
@@ -221,24 +215,24 @@ Step 1: Identify the failed pipeline
 
 Navigate to:
 Azure DevOps
-    |
-    v
-Pipelines
-    |
-    v
-Pipeline Runs
-    |
-    v
-Select Failed Run
+     |
+     v
+  Pipelines
+     |
+     v
+ Pipeline Runs
+     |
+     v
+ Select Failed Run
 
 
 Step 2: Identify the failed stage
 
 Example:
-Build Stage       - Success
-Test Stage        - Success
-Docker Stage      - Failed
-Deploy Stage      - Skipped
+Build Stage    - Success
+Test Stage     - Success
+Docker Stage   - Failed
+Deploy Stage   - Skipped
 
 
 Step 3: Open the failed job and task
@@ -248,8 +242,7 @@ Identify the exact task responsible for the failure.
 Step 4: Analyze the error message
 
 Example:
-ERROR: unauthorized:
-authentication required
+ERROR: unauthorized: authentication required
 
 
 This indicates an authentication problem.
@@ -350,26 +343,26 @@ A build failure occurs when the CI process cannot successfully compile, package,
 
 For example, consider a Java Spring Boot application.
 
-The build process:
-Developer pushes code
-          |
-          v
-     Azure Repos
-          |
-          v
-     Azure Pipeline
-          |
-          v
-       Maven
-          |
-          v
-    Compile Java Code
-          |
-          v
-      Run Tests
-          |
-          v
-   Generate JAR File
+Build process:
+Developer Pushes Code
+        |
+        v
+    Azure Repos
+        |
+        v
+   Azure Pipeline
+        |
+        v
+      Maven
+        |
+        v
+ Compile Java Code
+        |
+        v
+    Run Tests
+        |
+        v
+ Generate JAR File
 
 
 If any required step fails, the build may fail.
@@ -418,6 +411,7 @@ Example:
 Tests run: 100
 Failures: 5
 Errors: 0
+
 BUILD FAILURE
 
 
@@ -452,8 +446,7 @@ Solution:
 Review SonarQube findings and fix the issues according to project quality requirements.
 E. Docker Build Failure
 Example:
-ERROR: failed to solve:
-failed to read Dockerfile
+ERROR: failed to solve: failed to read Dockerfile
 
 
 Possible reasons:
@@ -466,7 +459,7 @@ Solution:
 
 Check the Dockerfile and build context.
 
-Example:
+Example Dockerfile:
 FROM eclipse-temurin:17-jre
 
 WORKDIR /app
@@ -486,7 +479,6 @@ pool:
   vmImage: ubuntu-latest
 
 steps:
-
 - task: Maven@4
   displayName: Maven Build
   inputs:
@@ -510,30 +502,13 @@ This pipeline:
 5. Publishes the generated build files.
 3.4 How to Troubleshoot Maven Build Failures
 Useful commands:
-mvn clean
-
-
-Removes previous build output.
-mvn compile
-
-
-Compiles the source code.
-mvn test
-
-
-Executes unit tests.
-mvn package
-
-
-Packages the application.
-mvn clean install
-
-
-Builds and installs the artifact into the local Maven repository.
-mvn clean package -X
-
-
-Enables detailed Maven debugging output.
+Command	Purpose
+mvn clean	Removes previous build output
+mvn compile	Compiles the source code
+mvn test	Executes unit tests
+mvn package	Packages the application
+mvn clean install	Builds and installs the artifact into the local Maven repository
+mvn clean package -X	Enables detailed Maven debugging output
 
 Interview question: How do you troubleshoot a failed build?
 
@@ -552,31 +527,27 @@ Target environments may include:
 - Azure Container Apps.
 - On-premises servers.
 Example deployment architecture:
-Azure Repos
-
-Source code
-
-
-Azure Pipelines
-
-Build and test
-
-
-Azure Container Registry (ACR)
-
-Stores Docker images
-
-
-Azure Kubernetes Service (AKS)
-
-Application deployment
-
-
-Application Running
+     Azure Repos
+     Source Code
+          |
+          v
+    Azure Pipelines
+     Build and Test
+          |
+          v
+ Azure Container Registry
+      Stores Images
+          |
+          v
+ Azure Kubernetes Service
+    Application Deployment
+          |
+          v
+    Application Running
 
 
 4.2 Common Deployment Failures
-Error	Possible reason
+Error	Possible Reason
 ImagePullBackOff	Kubernetes cannot pull container image
 CrashLoopBackOff	Application container repeatedly crashes
 ErrImagePull	Image does not exist or authentication fails
@@ -590,7 +561,7 @@ Health check failure	Readiness or liveness probe failing
 4.3 Troubleshooting AKS Deployment Failures
 Suppose we deploy a Java application to AKS and the pod enters CrashLoopBackOff.
 
-First, check pods:
+Step 1: Check pods
 kubectl get pods
 
 
@@ -599,27 +570,27 @@ NAME                  READY   STATUS
 java-app-7d8f9c       0/1     CrashLoopBackOff
 
 
-Check pod details:
+Step 2: Check pod details
 kubectl describe pod java-app-7d8f9c
 
 
-Check application logs:
+Step 3: Check application logs
 kubectl logs java-app-7d8f9c
 
 
-Check logs from the previous crashed container:
+Step 4: Check logs from the previous crashed container
 kubectl logs java-app-7d8f9c --previous
 
 
-Check deployment:
+Step 5: Check deployment
 kubectl get deployment
 
 
-Check services:
+Step 6: Check services
 kubectl get svc
 
 
-Check events:
+Step 7: Check events
 kubectl get events --sort-by=.metadata.creationTimestamp
 
 
@@ -633,7 +604,7 @@ Possible causes:
 - Missing registry permissions.
 - Incorrect image pull secret.
 Check:
-kubectl describe pod <pod-name>
+kubectl describe pod
 
 
 For AKS, verify the cluster has appropriate ACR pull permissions, such as the required AcrPull role when using the applicable registry permission model.
@@ -648,7 +619,7 @@ Possible causes:
 - Incorrect application command.
 - Memory-related termination.
 Check:
-kubectl logs <pod-name> --previous
+kubectl logs --previous
 
 
 Scenario 3: Pod Pending
@@ -660,7 +631,7 @@ Possible causes:
 - PVC not bound.
 - Node selector or affinity constraints.
 Check:
-kubectl describe pod <pod-name>
+kubectl describe pod
 kubectl get nodes
 kubectl describe nodes
 
@@ -670,7 +641,7 @@ Scenario 4: Application is running but not accessible
 Check:
 kubectl get svc
 kubectl get endpoints
-kubectl describe svc <service-name>
+kubectl describe svc
 
 
 Verify:
@@ -684,6 +655,8 @@ Sometimes a new application version introduces bugs in production.
 In such situations, we may need to roll back to the previous stable version.
 
 Kubernetes command:
+
+Check rollout history:
 kubectl rollout history deployment/java-app
 
 
@@ -703,7 +676,9 @@ Interview question: How do you troubleshoot deployment failures?
 
 Answer:
 
-I first check the deployment stage logs in Azure DevOps. If the deployment targets AKS, I check pod status using kubectl get pods, inspect events using kubectl describe pod, and review application logs using kubectl logs. I also verify image availability in ACR, service connections, Kubernetes manifests, secrets, resource limits, and readiness probes. Once I identify the root cause, I fix it and redeploy. If production is affected, I consider rolling back to the last stable release.
+I first check the deployment stage logs in Azure DevOps. If the deployment targets AKS, I check pod status using kubectl get pods, inspect events using kubectl describe pod, and review application logs using kubectl logs.
+
+I also verify image availability in ACR, service connections, Kubernetes manifests, secrets, resource limits, and readiness probes. Once I identify the root cause, I fix it and redeploy. If production is affected, I consider rolling back to the last stable release.
 
 5. Azure Monitor
 5.1 What is Azure Monitor?
@@ -720,62 +695,39 @@ Azure Monitor collects data from:
 - Application Insights.
 - Custom applications.
 - Other supported Azure resources.
-
-
-
-
-
-
-
-
-learn.microsoft.com
-
-
 5.2 Why Do We Use Azure Monitor?
 Azure Monitor helps us:
-1. Monitor CPU and memory utilization.
-2. Track application response times.
-3. Monitor network performance.
-4. Identify infrastructure issues.
-5. Detect application failures.
-6. Configure automated alerts.
-7. Analyze logs.
-8. Create dashboards.
-9. Improve application availability.
-10. Troubleshoot production incidents.
+- Monitor CPU and memory utilization.
+- Track application response times.
+- Monitor network performance.
+- Identify infrastructure issues.
+- Detect application failures.
+- Configure automated alerts.
+- Analyze logs.
+- Create dashboards.
+- Improve application availability.
+- Troubleshoot production incidents.
 5.3 Azure Monitor Architecture
-Data Sources
-
-VMs · AKS · App Services · Applications · Storage
-
-
-Azure Monitor
-
-Collects and processes telemetry
-
-
-Metrics
-
-Numerical performance data
-
-
-Logs
-
-Detailed event records
-
-
-
-
-Dashboards
-
-Visualize health
-
-
-Alerts
-
-Notify on issues
-
-
+       DATA SOURCES
+  -----------------------
+   VM | AKS | App Services
+   Applications | Storage
+  -----------------------
+           |
+           v
+      AZURE MONITOR
+   Collects and Processes
+         Telemetry
+           |
+    +------+------+------+
+    |      |      |      |
+    v      v      v      v
+ Metrics Logs Dashboards Alerts
+    |      |      |      |
+    +------+------+------+
+           |
+           v
+    Monitoring & Analysis
 
 
 5.4 Important Components of Azure Monitor
@@ -789,15 +741,12 @@ Examples:
 - Disk IOPS.
 - Request count.
 - Response time.
-Example:
-Virtual Machine CPU Utilization
-
-Time       CPU Usage
-10:00      30%
-10:05      45%
-10:10      92%
-10:15      95%
-
+Example: Virtual Machine CPU Utilization
+Time	CPU Usage
+10:00	30%
+10:05	45%
+10:10	92%
+10:15	95%
 
 If CPU usage remains above 90%, we may configure an alert.
 B. Logs
@@ -814,14 +763,9 @@ C. Alerts
 Alerts notify us when a monitoring condition is met.
 
 Example:
-Condition:
-VM CPU > 90%
-
-Duration:
-5 minutes
-
-Action:
-Send email notification
+Condition: VM CPU > 90%
+Duration: 5 minutes
+Action: Send email notification
 
 
 D. Dashboards
@@ -836,13 +780,13 @@ They can show:
 - Resource health.
 5.5 Azure Monitor Metrics vs Logs
 This is a very common interview question.
-Metrics	Logs
-Numerical data	Detailed records
-Usually time-series based	Event and record based
-Good for performance monitoring	Good for troubleshooting
-Lightweight	Can contain detailed information
-Example: CPU 90%	Example: Application exception
-Viewed in Metrics Explorer	Queried using KQL in Log Analytics
+Feature	Metrics	Logs
+Data	Numerical data	Detailed records
+Format	Time-series based	Event and record based
+Usage	Performance monitoring	Troubleshooting
+Nature	Lightweight	Can contain detailed information
+Example	CPU 90%	Application exception
+Access	Metrics Explorer	Log Analytics using KQL
 
 Example:
 
@@ -868,17 +812,6 @@ Application Insights is an Application Performance Management (APM) feature of A
 It helps monitor application performance, availability, failures, dependencies, and user requests.
 
 It is mainly used by developers and DevOps engineers to understand how an application behaves in production.
-
-
-
-
-
-
-
-
-learn.microsoft.com
-
-
 6.2 Why Do We Use Application Insights?
 Suppose we have deployed a Java Spring Boot application to Azure App Service.
 
@@ -909,16 +842,16 @@ B. Application Map
 Application Map provides a visual representation of application components and their dependencies.
 
 Example:
-Frontend
-   |
-   v
-Backend API
-   |
-   +------> SQL Database
-   |
-   +------> Payment API
-   |
-   +------> External Service
+       Frontend
+           |
+           v
+       Backend API
+           |
+     +-----+------+
+     |     |      |
+     v     v      v
+    SQL  Payment External
+    DB    API    Service
 
 
 It helps identify which dependency is causing performance issues.
@@ -945,11 +878,9 @@ Example:
 Application URL:
 https://myapp.azurewebsites.net
 
-Test frequency:
-5 minutes
+Test Frequency: 5 minutes
 
-Expected result:
-HTTP 200
+Expected Result: HTTP 200
 
 
 If the endpoint becomes unavailable, Azure Monitor can generate an alert based on the availability test results.
@@ -967,8 +898,8 @@ Application Insights may show:
 Total Request Duration: 10 seconds
 
 Application Processing: 1 second
-Database Query: 7 seconds
-External API: 2 seconds
+Database Query:         7 seconds
+External API:           2 seconds
 
 
 This indicates that the database query is the main performance bottleneck.
@@ -998,7 +929,7 @@ For a Java application, telemetry can include:
 6.5 Application Insights Query Example
 Application Insights supports KQL (Kusto Query Language).
 
-Example: Find failed requests.
+Find failed requests:
 requests
 | where success == false
 | project timestamp, name, resultCode, duration
@@ -1018,13 +949,15 @@ requests
 | order by duration desc
 
 
-Note: The exact tables available depend on the Application Insights data model and workspace configuration. Workspace-based Application Insights commonly uses tables such as AppRequests and AppExceptions.
+Note: The exact tables available depend on the telemetry data model and workspace configuration. Workspace-based Application Insights commonly uses tables such as AppRequests and AppExceptions.
 
 Interview question: What is the difference between Azure Monitor and Application Insights?
 
 Answer:
 
-Azure Monitor is the overall monitoring platform for Azure infrastructure and applications. Application Insights is an application performance monitoring capability within Azure Monitor. Azure Monitor can monitor VMs, networks, storage, and other resources, while Application Insights focuses on application requests, dependencies, exceptions, performance, and availability.
+Azure Monitor is the overall monitoring platform for Azure infrastructure and applications. Application Insights is an application performance monitoring capability within Azure Monitor.
+
+Azure Monitor can monitor VMs, networks, storage, and other resources, while Application Insights focuses on application requests, dependencies, exceptions, performance, and availability.
 
 7. Log Analytics
 7.1 What is Log Analytics?
@@ -1033,40 +966,28 @@ Azure Log Analytics is a capability of Azure Monitor that allows us to collect, 
 It is used for troubleshooting infrastructure, applications, security events, and operational issues.
 
 The data is stored in a Log Analytics workspace.
-
-
-
-
-
-
-
-
-learn.microsoft.com
-
-
 7.2 What is a Log Analytics Workspace?
 A Log Analytics workspace is a centralized environment where Azure Monitor stores and organizes log data.
 
 It acts as a central repository for logs collected from different Azure resources and monitoring agents.
 
 Example:
-             Azure Environment
-                    |
-       +------------+------------+
-       |            |            |
-       v            v            v
-      VM           AKS        App Service
-       |            |            |
-       +------------+------------+
-                    |
-                    v
-          Log Analytics Workspace
-                    |
-                    v
-               KQL Queries
-                    |
-                    v
-          Analysis and Troubleshooting
+       Azure Environment
+     +---------+----------+
+     |         |          |
+     v         v          v
+    VM        AKS     App Service
+     |         |          |
+     +---------+----------+
+               |
+               v
+      Log Analytics Workspace
+               |
+               v
+           KQL Queries
+               |
+               v
+       Analysis & Troubleshooting
 
 
 7.3 What is KQL?
@@ -1126,10 +1047,7 @@ Query 3: Find Failed HTTP Requests
 For the Application Insights workspace-based data model:
 AppRequests
 | where Success == false
-| project TimeGenerated,
-          Name,
-          ResultCode,
-          DurationMs
+| project TimeGenerated, Name, ResultCode, DurationMs
 | order by TimeGenerated desc
 
 
@@ -1149,10 +1067,7 @@ Purpose:
 Counts server-side HTTP errors every five minutes.
 Query 5: Find Application Exceptions
 AppExceptions
-| project TimeGenerated,
-          ExceptionType,
-          ProblemId,
-          OuterMessage
+| project TimeGenerated, ExceptionType, ProblemId, OuterMessage
 | order by TimeGenerated desc
 
 
@@ -1189,7 +1104,7 @@ Purpose:
 
 Filters application traces for a particular application role.
 
-The field names depend on the telemetry schema and instrumentation configuration.
+Note: The field names depend on the telemetry schema and instrumentation configuration.
 7.6 Azure Monitor vs Log Analytics vs Application Insights
 Very important interview comparison.
 Feature	Azure Monitor	Log Analytics	Application Insights
@@ -1220,8 +1135,10 @@ Examples:
 - AKS node becomes unhealthy.
 - Application availability test fails.
 There are two related but different areas:
-1. Azure DevOps notifications – pipeline and development activity.
-2. Azure Monitor alerts – infrastructure and application health.
+
+Azure DevOps notifications: Pipeline and development activity.
+
+Azure Monitor alerts: Infrastructure and application health.
 8.2 Azure DevOps Notifications
 Azure DevOps provides notification subscriptions for events such as:
 - Build completed.
@@ -1236,6 +1153,7 @@ Example:
 Suppose a CI pipeline fails.
 
 Azure DevOps can send an email notification to the developer or DevOps team.
+
 How to Configure Notifications
 1. Open Azure DevOps.
 2. Navigate to User Settings.
@@ -1245,37 +1163,21 @@ How to Configure Notifications
 6. Select the event.
 7. Define the filter conditions.
 8. Configure recipients and delivery preferences.
-
-
-
-
-
-
-
-
-learn.microsoft.com
-
-
 8.3 Azure Monitor Alerts
 Azure Monitor supports several alert types.
 A. Metric Alerts
 Metric alerts monitor numerical metrics.
 
 Example:
-Resource:
-Azure Virtual Machine
+Resource: Azure Virtual Machine
 
-Metric:
-Percentage CPU
+Metric: Percentage CPU
 
-Condition:
-Greater than 90%
+Condition: Greater than 90%
 
-Evaluation frequency:
-5 minutes
+Evaluation Frequency: 5 minutes
 
-Action:
-Send email
+Action: Send email
 
 
 B. Log Search Alerts
@@ -1322,16 +1224,19 @@ Supported action types include:
 - Automation runbooks.
 - ITSM integrations.
 Example:
-Azure Monitor Alert
-        |
-        v
-    Action Group
-        |
-        +------> Email to DevOps Team
-        |
-        +------> SMS to On-call Engineer
-        |
-        +------> Webhook to Incident System
+       Azure Monitor Alert
+                |
+                v
+           Action Group
+                |
+       +--------+---------+
+       |        |         |
+       v        v         v
+     Email     SMS     Webhook
+       |        |         |
+       v        v         v
+    DevOps   On-call   Incident
+     Team    Engineer  System
 
 
 8.5 How to Create an Alert in Azure Monitor
@@ -1346,17 +1251,6 @@ Steps:
 8. Select or create an Action Group.
 9. Provide alert rule name and severity.
 10. Review and create the alert.
-
-
-
-
-
-
-
-
-learn.microsoft.com
-
-
 8.6 Alert Severity Levels
 Severity	Meaning	Example
 Sev 0	Critical	Major production outage
@@ -1392,7 +1286,11 @@ Interview question: How do you configure alerts for production applications?
 
 Answer:
 
-I use Azure Monitor to configure metric-based and log-based alerts. For example, I can create a metric alert when VM CPU utilization exceeds 90% for a defined period. For application monitoring, I can use Application Insights and Log Analytics to detect increased HTTP 500 errors or slow response times. I configure Action Groups to send notifications through email, SMS, or webhooks to the responsible teams.
+I use Azure Monitor to configure metric-based and log-based alerts. For example, I can create a metric alert when VM CPU utilization exceeds 90% for a defined period.
+
+For application monitoring, I can use Application Insights and Log Analytics to detect increased HTTP 500 errors or slow response times.
+
+I configure Action Groups to send notifications through email, SMS, or webhooks to the responsible teams.
 
 9. Real-Time DevOps Troubleshooting Scenarios
 These scenarios are particularly important for interviews because interviewers often ask how you would troubleshoot an actual production issue.
@@ -1404,14 +1302,14 @@ Answer:
 I would first open the failed pipeline run and compare it with the last successful execution.
 
 I would check:
-1. Recent code changes.
-2. YAML changes.
-3. Agent availability.
-4. Dependency versions.
-5. Service connection status.
-6. Credential expiration.
-7. External repository availability.
-8. Changes in build tools or runtime versions.
+- Recent code changes.
+- YAML changes.
+- Agent availability.
+- Dependency versions.
+- Service connection status.
+- Credential expiration.
+- External repository availability.
+- Changes in build tools or runtime versions.
 After identifying the root cause, I would fix the configuration or code and rerun the pipeline.
 Scenario 2: Pipeline is Stuck in Queued State
 Possible causes:
@@ -1421,22 +1319,21 @@ Possible causes:
 - Agent demands are not satisfied.
 Troubleshooting:
 Azure DevOps
-    |
-    v
+     |
+     v
 Project Settings
-    |
-    v
+     |
+     v
 Agent Pools
-    |
-    v
+     |
+     v
 Check Agent Status
 
 
 For a self-hosted agent, verify the agent service and machine health.
 Scenario 3: Docker Image Push to ACR Failed
 Error:
-unauthorized:
-authentication required
+unauthorized: authentication required
 
 
 Possible reasons:
@@ -1454,7 +1351,7 @@ Pod Status: ImagePullBackOff
 
 Solution:
 kubectl get pods
-kubectl describe pod <pod-name>
+kubectl describe pod
 
 
 Check image name, image tag, registry permissions, and image pull secrets.
@@ -1463,7 +1360,11 @@ Question: How would you troubleshoot application performance?
 
 Answer:
 
-I would use Application Insights to inspect request duration, dependency calls, exceptions, and failed requests. I would use Azure Monitor to check infrastructure metrics such as CPU and network utilization. I would also query Log Analytics to identify slow requests and recurring errors.
+I would use Application Insights to inspect request duration, dependency calls, exceptions, and failed requests.
+
+I would use Azure Monitor to check infrastructure metrics such as CPU and network utilization.
+
+I would also query Log Analytics to identify slow requests and recurring errors.
 
 If database calls are slow, I would investigate database performance. If CPU utilization is high, I would check application resource consumption and scaling requirements.
 Scenario 6: Application Returns HTTP 500 Errors
@@ -1540,35 +1441,40 @@ If no results are returned, verify that the machine is configured to send heartb
 10. Practical End-to-End Monitoring Architecture
 Consider a Java Spring Boot application deployed to AKS using Azure DevOps.
 
-The architecture looks like this:
-Azure Repos
-
-Source code management
-
-
-Azure Pipelines
-
-Build · Test · SonarQube · Docker
-
-
-Azure Container Registry
-
-Docker image repository
-
-
-Azure Kubernetes Service
-
-Application deployment and execution
-
-
-Monitoring and Observability
-
-Azure Monitor · Application Insights · Log Analytics
-
-
-Alerts and Notifications
-
-Action Groups · Email · SMS · Webhooks
+Architecture:
+          Azure Repos
+        Source Code Management
+                 |
+                 v
+          Azure Pipelines
+       Build | Test | SonarQube
+              | Docker
+                 |
+                 v
+     Azure Container Registry
+          Docker Images
+                 |
+                 v
+      Azure Kubernetes Service
+       Application Deployment
+                 |
+                 v
+      Monitoring & Observability
+                 |
+       +---------+----------+
+       |         |          |
+       v         v          v
+  Azure      Application   Log
+  Monitor    Insights      Analytics
+       |         |          |
+       +---------+----------+
+                 |
+                 v
+       Alerts and Notifications
+                 |
+                 v
+       Action Groups | Email
+         SMS | Webhooks
 
 
 How this works in a real project
@@ -1589,44 +1495,84 @@ This provides end-to-end visibility from source code integration to production a
 11. Important Interview Questions and Answers
 Here are frequently asked interview questions based on monitoring and troubleshooting.
 Q1. What is Azure Monitor?
+Answer:
+
 Azure Monitor is Microsoft's monitoring platform for collecting, analyzing, and visualizing metrics and logs from Azure infrastructure and applications. It helps monitor resource health, application performance, and availability.
 Q2. What is the difference between Azure Monitor and Application Insights?
+Answer:
+
 Azure Monitor provides centralized monitoring for infrastructure and applications. Application Insights is an application performance monitoring capability within Azure Monitor that tracks requests, dependencies, exceptions, and application availability.
 Q3. What is Log Analytics?
+Answer:
+
 Log Analytics is a capability of Azure Monitor used to query and analyze collected log data using KQL.
 Q4. What is KQL?
+Answer:
+
 Kusto Query Language is used to query, filter, aggregate, and analyze log data in Azure Monitor and Log Analytics.
 Q5. How do you troubleshoot a failed Azure pipeline?
+Answer:
+
 I check the pipeline execution summary, identify the failed stage and task, analyze the error logs, verify dependencies and configurations, check agent availability and service connections, fix the root cause, and rerun the pipeline.
 Q6. How do you troubleshoot build failures?
+Answer:
+
 I inspect Maven or other build tool logs, check compilation errors, dependency resolution, unit test failures, Java versions, and code quality reports. I reproduce the issue locally when required and fix the root cause.
 Q7. How do you troubleshoot deployment failures in AKS?
+Answer:
+
 I use kubectl get pods, kubectl describe pod, kubectl logs, and kubectl get events. I check image availability, registry permissions, Kubernetes manifests, secrets, probes, resource limits, and service configurations.
 Q8. What is the difference between metrics and logs?
+Answer:
+
 Metrics are numerical measurements used for performance monitoring, whereas logs are detailed records of events and activities used for troubleshooting and investigation.
 Q9. What is an Action Group?
+Answer:
+
 An Action Group defines the notification or automated action that should execute when an Azure Monitor alert is triggered. It can send emails, SMS, push notifications, or invoke webhooks and automation workflows.
 Q10. What is an Azure Monitor alert?
+Answer:
+
 An Azure Monitor alert automatically detects a configured condition, such as high CPU utilization or increased HTTP 500 errors, and triggers the associated action group.
 Q11. What is Application Map in Application Insights?
+Answer:
+
 Application Map provides a visual representation of an application's components and dependencies. It helps identify failing services and performance bottlenecks.
 Q12. What is Live Metrics in Application Insights?
+Answer:
+
 Live Metrics provides near-real-time information about application requests, failures, dependencies, and performance.
 Q13. How do you monitor an Azure VM?
+Answer:
+
 I use Azure Monitor Metrics to check CPU utilization, disk activity, and network traffic. For guest-level monitoring, I configure Azure Monitor Agent and the required data collection rules to collect additional performance and log data.
 Q14. How do you identify HTTP 500 errors?
+Answer:
+
 I use Application Insights or Log Analytics to filter application requests with HTTP 500 status codes. I then inspect exception details and dependency failures to identify the root cause.
 Q15. How do you monitor AKS?
+Answer:
+
 I use Azure Monitor for containers and the supported AKS monitoring integration to monitor cluster health, nodes, pods, CPU, memory, and container logs. I can also use Container Insights and Log Analytics for deeper troubleshooting.
 Q16. What is alert fatigue?
+Answer:
+
 Alert fatigue occurs when engineers receive too many unnecessary notifications. It can be reduced by configuring meaningful thresholds, proper severity levels, alert grouping, and maintenance suppression.
 Q17. How do you troubleshoot an application that is slow?
+Answer:
+
 I check Application Insights request duration, dependency calls, exceptions, and failed requests. I also review infrastructure metrics in Azure Monitor and investigate database performance, CPU utilization, memory pressure, and network latency.
 Q18. How do you troubleshoot missing logs in Log Analytics?
+Answer:
+
 I verify the selected workspace, time range, table name, diagnostic settings, data collection rules, monitoring agent configuration, and resource permissions.
 Q19. How do you troubleshoot a pipeline that works locally but fails in Azure DevOps?
+Answer:
+
 I compare local and agent environments, including OS, tool versions, environment variables, file permissions, dependencies, network access, and credentials. I also check whether the pipeline is using the correct agent image.
 Q20. What is the difference between Azure DevOps notifications and Azure Monitor alerts?
+Answer:
+
 Azure DevOps notifications focus on development and CI/CD events such as pipeline failures, builds, and pull requests. Azure Monitor alerts focus on infrastructure and application conditions such as CPU utilization, application failures, and service availability.
 
 12. Important Commands and Queries – Quick Revision
@@ -1661,14 +1607,14 @@ C. KQL Queries
 Requirement	Query
 Recent heartbeats	Heartbeat \| take 20
 Failed requests	AppRequests \| where Success == false
-HTTP 500 errors	AppRequests \| where ResultCode startswith "5"
+HTTP 500 errors	"AppRequests \| where ResultCode startswith ""5"""
 Application exceptions	AppExceptions \| take 20
 Slow requests	AppRequests \| order by DurationMs desc
 Recent traces	AppTraces \| order by TimeGenerated desc
 
 
 13. Important Differences for Interviews
-Topic	What you should remember
+Topic	What You Should Remember
 Azure Monitor	Overall monitoring platform
 Application Insights	Application performance monitoring
 Log Analytics	Centralized log analysis using KQL
@@ -1684,9 +1630,10 @@ Pipeline Logs	CI/CD execution information
 
 
 14. Practical Interview Preparation – Test Your Knowledge
-Try answering these questions yourself. Select an answer to see whether you understand the concept.
-Interview knowledge check
-0/5 answered
+Interview Knowledge Check
+1/5 answered
+
+
 
 1. Which Azure service is primarily used for application performance monitoring?
 
@@ -1747,7 +1694,7 @@ Azure Boards
 Azure Artifacts
 
 
-Submit answers
+Submit Answers
 
 15. How to Explain Monitoring and Troubleshooting in an Interview
 If an interviewer asks:
@@ -1755,6 +1702,7 @@ If an interviewer asks:
 "Explain your monitoring and troubleshooting responsibilities as a DevOps engineer."
 
 You can give this answer:
+
 As a DevOps engineer, monitoring and troubleshooting are important parts of my responsibilities.
 
 On the CI/CD side, I monitor Azure DevOps pipeline executions and analyze build, test, and deployment logs whenever a pipeline fails. I identify whether the issue is related to source code, dependencies, agent availability, service connections, Docker image creation, or deployment configuration.
@@ -1771,14 +1719,13 @@ If a deployment fails in AKS, I use Kubernetes commands such as kubectl get pods
 
 My main objective is to identify issues quickly, minimize application downtime, and maintain application availability.
 
-
-Recommended preparation priority
-Topic	Interview priority
-Pipeline logs and troubleshooting	Very high
-Build and deployment failures	Very high
-Azure Monitor	Very high
-Application Insights	Very high
-Log Analytics and KQL	Very high
+16. Recommended Preparation Priority
+Topic	Interview Priority
+Pipeline logs and troubleshooting	Very High
+Build and deployment failures	Very High
+Azure Monitor	Very High
+Application Insights	Very High
+Log Analytics and KQL	Very High
 Notifications and alerts	High
 
 My recommendation: Practise KQL queries, Azure Pipeline troubleshooting, and AKS deployment troubleshooting hands-on. These are especially valuable for DevOps interviews because they test practical production-support knowledge rather than just theoretical Azure definitions.
