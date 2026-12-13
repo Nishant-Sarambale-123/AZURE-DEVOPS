@@ -1,4 +1,4 @@
-11. Security and Best Practices – Azure DevOps Interview Notes
+Security and Best Practices – Azure DevOps Interview Notes
 
 High-priority interview topic
  Azure DevOps + DevSecOps
